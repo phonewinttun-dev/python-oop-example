@@ -17,16 +17,16 @@ class BankAccount:
 
 if __name__ == "__main__":
     my_account = BankAccount("12345-6789", 1000.00, "Kyaw Kyaw")
-    my_account.display_account_info()
+    # my_account.display_account_info()
 
-    print("\nAttempting to directly change balance to -500...")
+    # print("\nAttempting to directly change balance to -500...")
     my_account.balance = -500.00
-    my_account.display_account_info()
+    # my_account.display_account_info()
 
-    print("\nAttempting to directly change account number to something invalid...")
+    # print("\nAttempting to directly change account number to something invalid...")
     my_account.account_number = "INVALID"
-    my_account.display_account_info()
+    # my_account.display_account_info()
 
-    print("\nDirectly changing account holder name...")
+    # print("\nDirectly changing account holder name...")
     my_account.account_holder_name = "Aung Aung"
     my_account.display_account_info()

@@ -54,3 +54,5 @@ if __name__ == "__main__":
     book.display_product_info()
     print(f"Discounted Book Price (5%): {book.calculate_discounted_price(5):.2f} kyats")
     print("----------------------------------")
+
+# DRY - Don't Repeat Yourself.

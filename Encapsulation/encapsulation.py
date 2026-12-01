@@ -26,10 +26,18 @@ class BankAccount:
             self.__balance -= amount
             print(f"New balance after withdrawing ${amount} : ${self.__balance}")
 
-    def get_balance(self):
+    # def get_balance(self):
+    #     return self.__balance
+
+    # def get_account_number(self):
+    #     return self.__account_number
+
+    @property
+    def balance(self):
         return self.__balance
 
-    def get_account_number(self):
+    @property
+    def account_number(self):
         return self.__account_number
 
 
@@ -40,11 +48,9 @@ class SavingsAccount(BankAccount):
         super().__init__(account_number, balance, account_holder_name)
 
     def withdraw(self, amount):
-        if self.get_balance() - amount < self.MIN_BALANCE:
+        if self.balance() - amount < self.MIN_BALANCE:
             print(f"Minimum of ${self.MIN_BALANCE} required.")
-            print(
-                f"New balance after trying to withdraw ${amount} : {self.get_balance()}"
-            )
+            print(f"New balance after trying to withdraw ${amount} : {self.balance()}")
         else:
             super().withdraw(amount)
             # super() function: used to call a method from the parent class
@@ -54,10 +60,10 @@ if __name__ == "__main__":
     bank_acc = BankAccount("BA1234", 500, "Kyaw Kyaw")
     bank_acc.deposit(1000)
     bank_acc.display_account_info()
-
     bank_acc.withdraw(600)
     bank_acc.display_account_info()
 
     sa = SavingsAccount("SA1234", 450, "Aung Aung")
+    sa.__balance = -500  # This will not work as __balance is private
     sa.withdraw(300)
     sa.display_account_info()

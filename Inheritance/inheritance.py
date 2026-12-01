@@ -16,7 +16,7 @@ class Product:
 class ElectronicsProduct(Product):
     def __init__(self, product_id, name, price, brand):
         # calls Parent class (Product)
-        super().__init__(product_id, name, price)
+        super().__init__(product_id, name, price)  # super() method is used when we want to call parent class
         self.brand = brand
         print(f"Electronics product created: {self.name}")
 
@@ -53,3 +53,5 @@ if __name__ == "__main__":
     book.display_product_info()
     print(f"Discounted Book Price (5%): {book.calculate_discounted_price(5):.2f} kyats")
     print("----------------------------------")
+
+# SOC : Separation of Concerns

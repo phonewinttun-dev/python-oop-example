@@ -1,6 +1,6 @@
 class NotificationService:
     def send(self, message, recipient):
-        raise NotImplementedError("Subclasses must implement the send() method.")
+        pass
 
 
 # Implementation Details 1
@@ -23,3 +23,4 @@ if __name__ == "__main__":
 
     email_notifier.send("Your OTP is 123456", "kyawkyaw@example.com")
     sms_notifier.send("Your OTP is 123456", "09123456789")
+
